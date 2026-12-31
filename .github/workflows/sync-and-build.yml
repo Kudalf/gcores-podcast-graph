@@ -1,0 +1,50 @@
+name: Sync GCORES Podcasts & Build
+
+on:
+  schedule:
+    # Weekly every Sunday 20:00 UTC (Monday 04:00 CST)
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Incremental sync from GCORES public API
+        run: python3 scripts/fetch_gcores.py --mode incremental --delay 0.5
+
+      - name: Rebuild static JSON artifacts
+        run: python3 scripts/build_data.py
+
+      - name: Commit updated data if changed
+        run: |
+          if [ -n "$(git status --porcelain data/ web/public/data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/raw/ web/public/data/
+            git commit -m "data: incremental sync GCORES podcasts"
+            git push
+          else
+            echo "No new episodes found."
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build web app
+        working-directory: web
+        run: |
+          npm ci
+          npm run build

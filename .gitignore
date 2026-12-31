@@ -1,0 +1,10 @@
+# Dependencies & build outputs
+web/node_modules/
+web/dist/
+gcores-standalone.html
+
+# Intermediate audit & Python cache
+data/audit_report.json
+__pycache__/
+*.pyc
+.DS_Store

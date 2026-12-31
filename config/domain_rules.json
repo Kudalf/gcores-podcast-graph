@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "owner_type_include": ["gcores"],
+  "excluded_category_ids": {
+    "64": "机核有声书（多为单人朗读章节，避免虚增主播总期数扭曲 Jaccard/Cosine）",
+    "65": "预购有声书",
+    "93": "入驻播客（非机核自有节目）"
+  },
+  "excluded_entity_ids": {
+    "674187": "暴造喵（品牌/机构子账号）",
+    "519272": "吉考斯工业（品牌/机构子账号）",
+    "989554": "玩的核WonderCores（栏目子账号，如与 annann/困鼠 同框）",
+    "673744": "GCORES_PUBLISHING（发行品牌子账号）"
+  },
+  "person_aliases": {},
+  "include_gpass_by_default": true,
+  "notes": [
+    "核市奇谭 (分类 90, 180 期) 已确认为典型谈话播客，纳入统计。",
+    "Gadio Ad (分类 62, 30 期) 含《老登健康指南》等完整对谈期，默认纳入。",
+    "CLIPS (分类 88, 16 期) 含开发者深度访谈对谈期，默认纳入。",
+    "会员专享 (分类 85) 与 Gadio Spec (分类 84) 中的 GPASS/录音笔节目默认纳入，并以 is_gpass 打标供前端切换对比。"
+  ]
+}

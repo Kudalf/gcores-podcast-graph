@@ -3,6 +3,8 @@ import {
   ExternalLink,
   Grid3X3,
   Network,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Search,
   Sparkles,
@@ -41,6 +43,9 @@ export default function App() {
   const [metaMap, setMetaMap] = useState<EpisodeMetaMap | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
   const [viewMode, setViewMode] = useState<'network' | 'matrix' | 'insights'>('network');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPersonIdx, setSelectedPersonIdx] = useState<number | null>(null);
@@ -254,15 +259,28 @@ export default function App() {
     <div className="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
       {/* Top Header */}
       <header className="flex shrink-0 items-center justify-between border-b border-slate-800/90 bg-slate-900/90 px-4 py-2.5 backdrop-blur">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 text-sky-400 ring-1 ring-sky-500/30">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((v) => !v)}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/70 text-slate-300 transition hover:border-sky-500/50 hover:text-white"
+            title={sidebarOpen ? '收起筛选栏' : '展开筛选栏'}
+            aria-label={sidebarOpen ? '收起筛选栏' : '展开筛选栏'}
+          >
+            {sidebarOpen ? (
+              <PanelLeftClose className="h-4 w-4" />
+            ) : (
+              <PanelLeftOpen className="h-4 w-4" />
+            )}
+          </button>
+          <div className="hidden h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 text-sky-400 ring-1 ring-sky-500/30 sm:flex">
             <Network className="h-4 w-4" />
           </div>
           <div>
             <h1 className="text-sm font-semibold tracking-wide text-slate-100">
               机核网播客主播共同参与关系分析
             </h1>
-            <p className="text-[11px] text-slate-400">
+            <p className="hidden text-[11px] text-slate-400 sm:block">
               定义域：机核官方自有播客（不含入驻播客、有声书及机构子账号）· {core.meta.min_date} ~ {core.meta.max_date}
             </p>
           </div>
@@ -309,9 +327,10 @@ export default function App() {
       </header>
 
       {/* Main Layout */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* Left Sidebar Controls */}
-        <aside className="flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-r border-slate-800/90 bg-slate-900/60 p-3.5 text-xs">
+        {sidebarOpen && (
+          <aside className="absolute inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-r border-slate-800/90 bg-slate-900/95 p-3.5 text-xs shadow-2xl backdrop-blur md:static md:bg-slate-900/60 md:shadow-none">
           {/* Search Host / Guest */}
           <div className="relative">
             <div className="relative">
@@ -604,6 +623,7 @@ export default function App() {
             )}
           </div>
         </aside>
+        )}
 
         {/* Center Visualization Canvas */}
         <main className="relative min-w-0 flex-1 bg-[radial-gradient(ellipse_at_top,_rgba(14,165,233,0.08),_transparent_55%)]">

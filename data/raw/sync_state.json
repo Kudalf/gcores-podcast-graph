@@ -1,12 +1,12 @@
 {
   "album_count": 289,
   "category_count": 58,
-  "episode_count": 6699,
-  "last_sync_utc": "2026-12-30T05:44:15.308384+00:00",
-  "max_published_at": "2026-12-29T23:00:00.000+08:00",
+  "episode_count": 6703,
+  "last_sync_utc": "2027-01-01T01:23:21.414965+00:00",
+  "max_published_at": "2026-12-31T23:00:00.000+08:00",
   "min_published_at": "2010-05-10T16:40:12.000+08:00",
-  "mode": "full",
-  "new_count": 6699,
-  "updated_count": 0,
+  "mode": "incremental",
+  "new_count": 4,
+  "updated_count": 77,
   "user_count": 651
 }

@@ -17,6 +17,8 @@ const LINE_COLORS = [
   '#facc15',
   '#f87171',
   '#2dd4bf',
+  '#818cf8',
+  '#a3e635',
 ];
 
 export function BumpChart({ years, series, onSelectPerson }: BumpChartProps) {
@@ -26,7 +28,7 @@ export function BumpChart({ years, series, onSelectPerson }: BumpChartProps) {
     if (!ref.current) return;
     const chart = echarts.init(ref.current, undefined, { renderer: 'canvas' });
 
-    const topSeries = series.slice(0, 8);
+    const topSeries = series.slice(0, 10);
 
     chart.setOption({
       backgroundColor: 'transparent',

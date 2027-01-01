@@ -344,8 +344,9 @@ export function computeInsightsReport(
     }
   }
 
-  const everTop8 = new Set<number>();
+  const everTop = new Set<number>();
   const yearRankMaps = new Map<string, Map<number, { rank: number; count: number }>>();
+  const latestYear = bumpYears[bumpYears.length - 1];
   for (const y of bumpYears) {
     const sorted = [...yearPersonCounts.get(y)!.entries()].sort((a, b) => b[1] - a[1]);
     const rMap = new Map<number, { rank: number; count: number }>();
@@ -353,7 +354,9 @@ export function computeInsightsReport(
       const rank = i + 1;
       if (rank <= 10) {
         rMap.set(pIdx, { rank, count: cnt });
-        if (rank <= 6) everTop8.add(pIdx);
+        if (rank <= 5 || (y === latestYear && rank <= 8)) {
+          everTop.add(pIdx);
+        }
       } else if (rank <= 15) {
         rMap.set(pIdx, { rank, count: cnt });
       }
@@ -361,9 +364,13 @@ export function computeInsightsReport(
     yearRankMaps.set(y, rMap);
   }
 
-  const bumpSeries: BumpSeriesItem[] = [...everTop8]
-    .sort((a, b) => core.people[b].n - core.people[a].n)
-    .slice(0, 12)
+  const bumpSeries: BumpSeriesItem[] = [...everTop]
+    .sort((a, b) => {
+      const ra = yearRankMaps.get(latestYear)?.get(a)?.rank ?? 99;
+      const rb = yearRankMaps.get(latestYear)?.get(b)?.rank ?? 99;
+      return ra - rb || core.people[b].n - core.people[a].n;
+    })
+    .slice(0, 10)
     .map((pIdx) => ({
       personIdx: pIdx,
       name: core.people[pIdx].name,
